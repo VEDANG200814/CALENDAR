@@ -1,9 +1,15 @@
+
 year=month=p=0
+
 month_names=("JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER")
+
 def ip():
     global year,month
     try:
         year=int(input("Enter year\n"))
+        if year<1900:
+            print("We are sorry to inform that the requested year's calendar is not available.")
+            exit(0)
         month=int(input("Enter the month number\n"))
     except Exception as e:
         print("Error: Wrong Input!",e)
@@ -20,6 +26,7 @@ def start():
     p=(mm+1)
 
 def leap(mn):
+    global year
     b=0
     if (mn<=7 and mn%2==1)or(mn>=8 and mn%2==0):
         b=31
@@ -32,32 +39,52 @@ def leap(mn):
     return b
 
 def monthp():
-    j=k=0
+    global p,month,month_names
+    k=0
     print(month_names[month-1])
     print("S\tM\tT\tW\tT\tF\tS")
+    for i in range(1,month,1):
+        p+=leap(i)
+    p=p%7+1
+    for k in range(1,p,1):
+        print("\t",end="")
+    for j in range(1,leap(month)+1,1):
+        print(j,"\t",end="")
+        p+=1
+        if(p==8 or k%7==0):
+            print()
+            p=1
 
-def main():
-    ip()
-    start()
+def yearp():
     global p
-    b=0
-    l=p%7+1
-    for i in range(1,month+1,1):
+    p=p%7+1
+    for i in range(1,month,1):
         b=leap(i)
         print(month_names[i-1],": ")
         print("S\tM\tT\tW\tT\tF\tS")
         k=0
-        for k in range(1,l,1):
+        for k in range(1,p,1):
             print("\t",end="")
         k+=1
         for j in range(1,b+1,1):
             print(j ,"\t", end="")
-            l+=1
-            if l==8 or k%7==0:
+            p+=1
+            if p==8 or k%7==0:
                 print()
-                l=1
+                p=1
             k+=1
         print()
+
+def main():
+    ip()
+    start()
+    global month
+    if month<=12:
+        monthp()
+    elif month==13:
+        yearp()
+    else:
+        print("Wrong Input!! There is no month",month)
     
 if __name__=="__main__":
     main()
