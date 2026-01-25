@@ -61,7 +61,7 @@ public class Calendar {
             b = 31;
         else if (((y % 4 == 0 && y % 100 != 0) || (y % 400 == 0)) && mn == 2)// This condition checks if the year is leap year and assigns 29 days to February
             b = 29;
-        else if (mn == 2)// If year is not a leap year then bumber of days in february is 28
+        else if (mn == 2)// If year is not a leap year then number of days in february is 28
             b = 28;
         else// When no condition is satisfied the month is assigned 30 days
             b = 30;
