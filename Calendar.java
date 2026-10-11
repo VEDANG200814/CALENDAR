@@ -5,8 +5,8 @@
  * This is a program to print the calendar of a year both month-wise and the entire year as per the user's choice
  * The program is divided into multiple functions for a more modular approach and also for resuability and better understanding
  * The program gives a console based output
- * An app is output will  be given once the program is developed(in progress)
- * Any coordination in the development of the app is welcome
+ * An app based output will  be given once the program is developed(in progress)
+ * Any contribution in the development of the app is welcome
  * 
  * VEDANG200814(Vedang Chakraborty)
  */
